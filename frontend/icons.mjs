@@ -33,7 +33,7 @@ export async function buildIcons() {
     const source = await readFile(`node_modules/lucide-static/icons/${name}.svg`, "utf8");
     const body = source.match(/<svg[\s\S]*?>([\s\S]*?)<\/svg>/)?.[1].trim().replace(/\s+/g, " ");
     if (!body) throw new Error(`Invalid Lucide icon: ${name}`);
-    return `<symbol id="i-${id}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${body}</symbol>`;
+    return `<symbol id="i-${id}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${body}</symbol>`;
   }));
   const output = `<!-- icon sprite -->\n<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false" data-icon-set="lucide">\n  ${[brand, ...symbols].join("\n  ")}\n</svg>`;
   await writeFile("app/web/index.html", html.replace(sprite, output));

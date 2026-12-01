@@ -490,8 +490,50 @@ function applyPlatformUI() {
     if (pub && pub.style.display !== "none") switchTab("overview");
   }
   csSyncAll();   // 平台切换可能改了下拉选项/值,同步自定义下拉显示
+  if (typeof syncHeaderTabsVisibility === "function") syncHeaderTabsVisibility();
   requestAnimationFrame(() => window.dispatchEvent(new Event("creatorhub:layout")));
   updatePageContext();
+}
+
+function syncHeaderTabsVisibility() {
+  const pswitch = document.querySelector(".pswitch");
+  if (!pswitch) return;
+  const pfCounts = {};
+  const allAccs = Array.isArray(window.ALL_ACCOUNTS) ? window.ALL_ACCOUNTS : (typeof ALL_ACCOUNTS !== "undefined" && Array.isArray(ALL_ACCOUNTS) ? ALL_ACCOUNTS : []);
+  if (allAccs.length > 0) {
+    try {
+      const activePfs = [...new Set(allAccs.map(a => a.platform).filter(Boolean))];
+      localStorage.setItem("ch_logged_in_platforms", JSON.stringify(activePfs));
+    } catch {}
+  }
+  let savedActive = [];
+  try { savedActive = JSON.parse(localStorage.getItem("ch_logged_in_platforms") || "[]"); } catch {}
+  allAccs.forEach(a => {
+    if (a && a.platform) {
+      pfCounts[a.platform] = (pfCounts[a.platform] || 0) + 1;
+    }
+  });
+
+  pswitch.querySelectorAll("button[data-pf]").forEach(b => {
+    const pf = b.dataset.pf;
+    if (pf === "all") {
+      b.classList.remove("ps-idle-hidden");
+      return;
+    }
+    const count = pfCounts[pf] !== undefined ? pfCounts[pf] : (savedActive.includes(pf) ? 1 : 0);
+    const isCurrentActive = (!GLOBAL_MODE && PLATFORM === pf);
+    // 严格优化：仅展示已登录账号的平台；若当前用户处于该平台视图下也临时保留，其余未登录平台收起隐藏
+    const shouldHide = (count === 0 && !isCurrentActive);
+    b.classList.toggle("ps-idle-hidden", shouldHide);
+  });
+}
+window.syncHeaderTabsVisibility = syncHeaderTabsVisibility;
+if (typeof document !== "undefined") {
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => setTimeout(syncHeaderTabsVisibility, 10));
+  } else {
+    setTimeout(syncHeaderTabsVisibility, 10);
+  }
 }
 const SMART_TARGET_PARSE_SEQ = Object.create(null);
 

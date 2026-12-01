@@ -28,3 +28,6 @@ _follow_sync_jobs: Dict[str, dict] = {}
 _follow_sync_tasks: Dict[str, asyncio.Task] = {}
 _webhook_delivery_task: asyncio.Task | None = None
 WEB_DIR = Path(__file__).parent / "web"
+ROOT_DIR = Path(__file__).resolve().parent.parent
+GUIDE_DIR = ROOT_DIR / "guide"
+

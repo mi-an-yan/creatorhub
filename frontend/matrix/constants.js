@@ -87,7 +87,7 @@ export function platformExternalWorkUrl(platform, itemId) {
 }
 
 // Enhance top header .pswitch buttons with clean count pills (zero redundant dots or emojis).
-export function syncHeaderPlatformBadges(platformStrip, hideEmpty = false, activePf = "all") {
+export function syncHeaderPlatformBadges(platformStrip, hideEmpty = true, activePf = "all") {
   const pswitch = document.querySelector(".pswitch");
   if (!pswitch || !Array.isArray(platformStrip)) return;
   const byPf = new Map(platformStrip.map(item => [item.platform, item]));
@@ -119,7 +119,6 @@ export function syncHeaderPlatformBadges(platformStrip, hideEmpty = false, activ
     const info = byPf.get(pf);
     if (!info) return;
     const count = Number(info.accounts_total || 0);
-    const hasActivity = count > 0 || Number(info.monitors_enabled || 0) > 0 || Number(info.today_contents || 0) > 0;
     const hasDanger = Number(info.accounts_invalid || 0) > 0 || Number(info.accounts_proxy_issue || 0) > 0;
     const hasWarn = !hasDanger && (Number(info.accounts_risk || 0) > 0 || Number(info.failed_tasks || 0) > 0);
     const toneCls = hasDanger ? " danger" : hasWarn ? " warn" : "";
@@ -132,8 +131,8 @@ export function syncHeaderPlatformBadges(platformStrip, hideEmpty = false, activ
     if (info.unread_dm) tips.push(`${info.unread_dm} 未读私信`);
     if (tips.length) btn.setAttribute("data-tip", `${base}：${tips.join(" · ")}`);
 
-    // Collapse idle platforms when requested, unless currently selected
-    const shouldHide = hideEmpty && !hasActivity && activePf !== pf;
+    // 严格优化：仅展示已登录平台的 Tab（若当前正选中的是该平台也保留，其他无账号平台自动收纳）
+    const shouldHide = count === 0 && activePf !== pf;
     btn.classList.toggle("ps-idle-hidden", shouldHide);
   });
 

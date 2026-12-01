@@ -4,7 +4,9 @@
 
 - `index.html`：完整功能手册，包括平台能力、安装登录、采集监控、下载、发布互动、浏览器与代理、配置、更新备份和故障排查。无需 JavaScript 即可阅读与锚点跳转。
 - `guide.css`：桌面目录、手机布局、键盘焦点和打印样式，无外部 CDN 或字体依赖。
-- `platforms.json`：抖音、小红书、海外小红书、快手、视频号、TikTok、哔哩哔哩、Instagram、Twitter 各自的入门路线和功能步骤，构建生成九个平台页面；通用教程保留原锚点。
+- `platforms.json`：抖音、小红书、海外小红书、快手、视频号、TikTok、哔哩哔哩、Instagram、Twitter 各自的入门路线和功能步骤，构建生成九个平台图文手册；通用教程保留原锚点。
+- `kuaishou/`：快手专属图文使用手册，已集成到本地工程（含扫码与创作者登录、无水印提取下载、作品监控、关键词采集、评论监控、发布与矩阵管理）。
+- `images/`：脱敏界面截图，供手册各章节图文展示。
 - 截图沿用 `assets/screenshots/` 的脱敏示例，由预览构建脚本按清单复制。
 - 根目录 `README.md` 保留项目简介、平台能力简表、在线预览、快速开始和文档入口，不再重复详细功能、界面截图或常见问题。
 
@@ -13,11 +15,18 @@
 在仓库根目录运行（可使用项目虚拟环境 Python）：
 
 ```sh
+# 同步并更新本地 guide 目录下的各平台图文手册与截图
+python preview/build_preview.py guide
+
+# 或构建完整静态预览站点（含 Web 演示与指南）
 python preview/build_preview.py _site
 python -m http.server 8081 --bind 127.0.0.1 --directory _site
 ```
 
-打开 `http://127.0.0.1:8081/guide/`。根目录仍是在线演示；群二维码和作者微信统一在[项目 README](../README.md#赞赏与交流)展示。
+本地启动 CreatorHub 服务（`python creatorhub.py` 或 `start.cmd`）后，应用已内置挂载本地指南路由：
+- 快手图文手册：`http://127.0.0.1:8000/guide/kuaishou/`
+- 全部手册首页：`http://127.0.0.1:8000/guide/`
+- 前端新手向导与帮助入口在本地运行时自动优先指向本地 `/guide/`，无需联网即可离线查阅。
 
 ## 发布
 

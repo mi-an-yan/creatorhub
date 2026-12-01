@@ -33,13 +33,13 @@ export function MatrixOverviewCommand({ ctx }) {
     try {
       const res = await matrixApi(`/api/matrix/overview?platform=${encodeURIComponent(scope)}`);
       setData(res);
-      syncHeaderPlatformBadges(res.platform_strip, hideIdlePlatforms, scope);
+      syncHeaderPlatformBadges(res.platform_strip, true, scope);
     } catch (_) {
       // Fall back gracefully if offline
     } finally {
       setLoading(false);
     }
-  }, [scope, hideIdlePlatforms]);
+  }, [scope]);
 
   useEffect(() => {
     setLoading(true);
@@ -57,9 +57,9 @@ export function MatrixOverviewCommand({ ctx }) {
 
   useEffect(() => {
     if (data?.platform_strip) {
-      syncHeaderPlatformBadges(data.platform_strip, hideIdlePlatforms, scope);
+      syncHeaderPlatformBadges(data.platform_strip, true, scope);
     }
-  }, [data, hideIdlePlatforms, scope]);
+  }, [data, scope]);
 
   // Hide superseded static stats/grid when Matrix Overview is mounted
   useEffect(() => {
@@ -158,106 +158,187 @@ export function MatrixOverviewCommand({ ctx }) {
 
   return (
     <div className="mx-overview wb-react-island">
-      {/* Scope Bar & Global KPI Ribbon */}
-      <div className="mx-ov-topbar">
-        <div className="mx-ov-scope">
-          <button
-            type="button"
-            className={`mx-chip-btn ${ctx.globalMode ? "active" : ""}`}
-            onClick={() => bridge?.selectPlatform?.("all")}
-          >
-            <Icon name="globe" />
-            <span>全平台全局大盘</span>
-          </button>
-          {!ctx.globalMode && (
-            <span className="mx-scope-current">
-              当前聚焦：<b>{PF_MAP[ctx.platform]?.name || ctx.platform}</b>
-            </span>
-          )}
-          <button type="button" className="ghost sm mx-fold-toggle" onClick={toggleIdle}>
-            <Icon name={hideIdlePlatforms ? "eye" : "eye-off"} />
-            <span>{hideIdlePlatforms ? "显示全部 9 平台" : "收纳空置平台"}</span>
-          </button>
+      {/* Hero Bento Section: ATLAS + InsightOS 双轴沉浸式大盘 */}
+      <div className="mx-bento-hero">
+        {/* 左侧：ATLAS 灵动指挥与快捷行动看板 */}
+        <div className="mx-hero-lead">
+          <div className="mx-lead-head">
+            <div className="mx-lead-title-wrap">
+              <h2 className="mx-lead-title">CreatorHub 矩阵指挥大盘</h2>
+              <div className="mx-lead-status-pill">
+                <span className={`mx-pulse-dot ${alertPills.length > 0 ? "warn" : "ok"}`} />
+                <span>{alertPills.length > 0 ? `${alertPills.length} 项关注事项` : "矩阵运行平稳"}</span>
+              </div>
+            </div>
+            <div className="mx-scope-selector">
+              <div className="mx-scope-segmented">
+                <button
+                  type="button"
+                  className={`ghost mx-seg-item ${ctx.globalMode ? "active" : ""}`}
+                  onClick={() => bridge?.selectPlatform?.("all")}
+                  title="切换到全平台全局汇总"
+                >
+                  <Icon name="globe" />
+                  <span>全平台</span>
+                </button>
+                {!ctx.globalMode && (
+                  <span className="mx-seg-item active">
+                    <b>{PF_MAP[ctx.platform]?.name || ctx.platform}</b>
+                  </span>
+                )}
+              </div>
+            </div>
+          </div>
+
+          <div className="mx-lead-actions">
+            <button type="button" className="mx-hero-btn primary" onClick={jumpMatrixPublish} title="跨平台多账号一键群发">
+              <Icon name="send" />
+              <span>矩阵群发</span>
+            </button>
+            <button type="button" className="mx-hero-btn ghost secondary" onClick={() => bridge?.navigate?.("accounts", true)}>
+              <Icon name="card" />
+              <span>账号矩阵</span>
+            </button>
+            <button type="button" className="mx-hero-btn ghost secondary" onClick={() => bridge?.navigate?.("media-hub", true)}>
+              <Icon name="image" />
+              <span>汇总预览库</span>
+            </button>
+            <button type="button" className="mx-hero-btn ghost" onClick={() => window.exportMonitorReport?.()} title="导出监控报表">
+              <Icon name="download" />
+              <span>报表导出</span>
+            </button>
+          </div>
+
+          {/* 状态与预警提示行 */}
+          <div className="mx-lead-alert-zone">
+            {alertPills.length > 0 ? (
+              <div className="mx-alert-pill-grid">
+                {alertPills.map(item => (
+                  <button
+                    key={item.key}
+                    type="button"
+                    className={`mx-alert-pill tone-${item.tone}`}
+                    onClick={item.onClick}
+                  >
+                    <Icon name={item.icon} />
+                    <span className="mx-alert-text">
+                      <b>{item.label}</b>
+                    </span>
+                    <Icon name="next" />
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <div className="mx-lead-calm-status">
+                <Icon name="check" />
+                <span>跨 9 大平台数据协同中 · 账号登录正常，无队列阻塞或风控限制。</span>
+              </div>
+            )}
+          </div>
         </div>
-        <div className="mx-ov-quick-btns">
-          <button type="button" className="ghost sm" onClick={() => bridge?.navigate?.("accounts", true)}>
-            <Icon name="card" /><span>账号矩阵</span>
-          </button>
-          <button type="button" className="ghost sm" onClick={() => bridge?.navigate?.("media-hub", true)}>
-            <Icon name="image" /><span>汇总预览库</span>
-          </button>
-          <button type="button" className="ghost sm" onClick={() => window.exportMonitorReport?.()}>
-            <Icon name="download" /><span>导出监控报表</span>
-          </button>
-          <button type="button" className="sm" onClick={jumpMatrixPublish}>
-            <Icon name="send" /><span>矩阵多号群发</span>
-          </button>
+
+        {/* 右侧：InsightOS 标志性黑曜石撞色卡片 (Obsidian Hero Bento) */}
+        <div className="mx-hero-obsidian">
+          <div className="mx-obsidian-glass-glow" aria-hidden="true" />
+          <div className="mx-obsidian-head">
+            <div className="mx-obsidian-badge">
+              <span className="mx-glow-dot" />
+              <span>InsightOS 核心遥测</span>
+            </div>
+            <span className="mx-obsidian-scope-tag">{ctx.globalMode ? "9 平台聚合" : PF_MAP[ctx.platform]?.name}</span>
+          </div>
+
+          <div className="mx-obsidian-metrics">
+            <div className="mx-obsidian-col" onClick={() => bridge?.navigate?.("accounts", true)} role="button" tabIndex={0}>
+              <span className="mx-obs-lbl">在线账号</span>
+              <div className="mx-obs-val">
+                <b>{loading && !data ? "—" : `${totals.active_accounts || 0}`}</b>
+                <span className="mx-obs-total">/ {totals.accounts || 0}</span>
+              </div>
+              <span className="mx-obs-sub-tag ok">100% 连通</span>
+            </div>
+
+            <div className="mx-obsidian-col" onClick={() => jumpHubMode("analytics")} role="button" tabIndex={0}>
+              <span className="mx-obs-lbl">矩阵总粉丝</span>
+              <div className="mx-obs-val">
+                <b>{loading && !data ? "—" : fmtCount(totals.followers || 0)}</b>
+              </div>
+              {totals.fans_delta ? (
+                <span className={`mx-obs-sub-tag ${totals.fans_delta >= 0 ? "up" : "down"}`}>{fmtDelta(totals.fans_delta)} 环比</span>
+              ) : (
+                <span className="mx-obs-sub-tag info">矩阵聚合</span>
+              )}
+            </div>
+
+            <div className="mx-obsidian-col" onClick={() => bridge?.navigate?.("media-hub", true)} role="button" tabIndex={0}>
+              <span className="mx-obs-lbl">今日捕获</span>
+              <div className="mx-obs-val">
+                <b>+{fmtCount(totals.today_contents || 0)}</b>
+              </div>
+              <span className="mx-obs-sub-tag blue">监控中 {totals.monitors || 0}</span>
+            </div>
+          </div>
         </div>
       </div>
 
-      {/* KPI Metrics Strip */}
+      {/* KPI 4 栏达诺风格现代化 Bento Grid */}
       <div className="mx-kpi-strip" aria-label="核心汇总指标">
         <div className="mx-kpi-box" onClick={() => bridge?.navigate?.("accounts", true)} role="button" tabIndex={0}>
-          <span className="mx-kpi-label">在线 / 总账号</span>
+          <div className="mx-kpi-top">
+            <span className="mx-kpi-icon-base blue"><Icon name="card" /></span>
+            <span className="mx-kpi-label">在线 / 总账号</span>
+          </div>
           <div className="mx-kpi-val">
             <b>{loading && !data ? "—" : `${totals.active_accounts || 0} / ${totals.accounts || 0}`}</b>
           </div>
-          <span className="mx-kpi-sub">跨 {strip.filter(x => x.accounts_total > 0).length} 个已接入平台</span>
+          <div className="mx-kpi-foot">
+            <span className="mx-kpi-capsule">已接入 {strip.filter(x => x.accounts_total > 0).length} 个平台</span>
+          </div>
         </div>
+
         <div className="mx-kpi-box" onClick={() => jumpHubMode("analytics")} role="button" tabIndex={0}>
-          <span className="mx-kpi-label">矩阵总粉丝</span>
+          <div className="mx-kpi-top">
+            <span className="mx-kpi-icon-base purple"><Icon name="heart" /></span>
+            <span className="mx-kpi-label">矩阵总粉丝</span>
+          </div>
           <div className="mx-kpi-val">
             <b>{loading && !data ? "—" : fmtCount(totals.followers || 0)}</b>
             {totals.fans_delta ? (
               <em className={totals.fans_delta > 0 ? "up" : "down"}>{fmtDelta(totals.fans_delta)}</em>
             ) : null}
           </div>
-          <span className="mx-kpi-sub">自有已发作品 {fmtCount(totals.own_works_total || 0)} 篇</span>
+          <div className="mx-kpi-foot">
+            <span className="mx-kpi-capsule">自有已发作品 {fmtCount(totals.own_works_total || 0)} 篇</span>
+          </div>
         </div>
+
         <div className="mx-kpi-box" onClick={() => bridge?.navigate?.("media-hub", true)} role="button" tabIndex={0}>
-          <span className="mx-kpi-label">捕获作品 / 已下载</span>
+          <div className="mx-kpi-top">
+            <span className="mx-kpi-icon-base indigo"><Icon name="image" /></span>
+            <span className="mx-kpi-label">捕获作品 / 已下载</span>
+          </div>
           <div className="mx-kpi-val">
             <b>{loading && !data ? "—" : fmtCount(totals.contents_total || 0)}</b>
-            <small>本地 {fmtCount(totals.downloaded_total || 0)}</small>
+            <span className="mx-kpi-aux">本地 {fmtCount(totals.downloaded_total || 0)}</span>
           </div>
-          <span className="mx-kpi-sub">今日新抓 +{fmtCount(totals.today_contents || 0)} 条 · 运行监控 {totals.monitors || 0}</span>
+          <div className="mx-kpi-foot">
+            <span className="mx-kpi-capsule">今日新抓 +{fmtCount(totals.today_contents || 0)} 条</span>
+          </div>
         </div>
+
         <div className="mx-kpi-box" onClick={() => bridge?.openQueue?.("active", ctx.globalMode)} role="button" tabIndex={0}>
-          <span className="mx-kpi-label">评论库 / 活跃任务</span>
+          <div className="mx-kpi-top">
+            <span className="mx-kpi-icon-base emerald"><Icon name="msg" /></span>
+            <span className="mx-kpi-label">评论库 / 活跃队列</span>
+          </div>
           <div className="mx-kpi-val">
             <b>{loading && !data ? "—" : fmtCount(totals.comments_total || 0)}</b>
-            <small>队列 {alerts.active_tasks || 0}</small>
+            <span className="mx-kpi-aux">队列 {alerts.active_tasks || 0}</span>
           </div>
-          <span className="mx-kpi-sub">今日新增评论 +{fmtCount(totals.today_comments || 0)} 条</span>
+          <div className="mx-kpi-foot">
+            <span className="mx-kpi-capsule">今日新评论 +{fmtCount(totals.today_comments || 0)} 条</span>
+          </div>
         </div>
-      </div>
-
-      {/* Actionable Health & Todo Alerts */}
-      <div className="mx-alert-bar" role="region" aria-label="待处理事项">
-        {alertPills.length > 0 ? (
-          alertPills.map(item => (
-            <button
-              key={item.key}
-              type="button"
-              className={`mx-alert-pill tone-${item.tone}`}
-              onClick={item.onClick}
-            >
-              <Icon name={item.icon} />
-              <span className="mx-alert-text">
-                <b>{item.label}</b>
-                <small>{item.sub}</small>
-              </span>
-              <Icon name="next" />
-            </button>
-          ))
-        ) : (
-          <div className="mx-alert-ok">
-            <Icon name="check" />
-            <span>
-              <b>当前范围运行平稳</b> · 无登录掉线、代理异常或失败阻塞任务。
-            </span>
-          </div>
-        )}
       </div>
 
       {/* Nine-Platform Matrix Health Strip */}

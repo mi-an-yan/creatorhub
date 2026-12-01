@@ -20,6 +20,9 @@ def create_app() -> FastAPI:
     application.add_middleware(RequestLoggingMiddleware, cfg_getter=lambda: runtime.cfg)
     register_routes(application)
     application.mount("/static", StaticFiles(directory=str(WEB_DIR)), name="static")
+    guide_dir = getattr(runtime, "GUIDE_DIR", None)
+    if guide_dir and guide_dir.is_dir():
+        application.mount("/guide", StaticFiles(directory=str(guide_dir), html=True), name="guide")
     return application
 
 

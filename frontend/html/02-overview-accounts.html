@@ -144,14 +144,14 @@
       <div class="px-quick-add">
         <div class="px-quick-grid">
           <div class="form-field px-url-col">
-            <label for="px-url">代理地址 <span class="mut" style="font-weight:400">（自动识别协议与 6 种账密格式）</span></label>
+            <label for="px-url">代理地址</label>
             <input id="px-url" aria-describedby="px-input-hint" autocomplete="off" spellcheck="false"
-                   placeholder="粘贴地址，例：socks5://user:pass@host:port 或 主机:端口:用户名:密码"
+                   placeholder="支持 socks5:// 或 http://，或 主机:端口:账号:密码"
                    onkeydown="if(event.key==='Enter'){event.preventDefault();addProxy();}">
           </div>
           <div class="form-field px-lbl-col">
-            <label for="px-label">节点备注 <span class="mut" style="font-weight:400">（留空按地区自动命名）</span></label>
-            <input id="px-label" placeholder="例如：美区静态-01 / 广东住宅"
+            <label for="px-label">节点备注</label>
+            <input id="px-label" placeholder="留空自动按地区命名"
                    onkeydown="if(event.key==='Enter'){event.preventDefault();addProxy();}">
           </div>
           <div class="px-quick-btns">

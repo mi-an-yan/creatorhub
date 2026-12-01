@@ -12,12 +12,12 @@
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  gap:9px;
-  min-height:50px;
-  padding:0 20px;
+  gap:7.5px;
+  min-height:40px;
+  padding:0 15px;
   border-radius:999px;
-  font-size:14px;
-  font-weight:640;
+  font-size:13px;
+  font-weight:600;
   letter-spacing:.01em;
   color:var(--on-accent);
   background:linear-gradient(180deg,color-mix(in srgb,#fff 16%,var(--acc-solid)),var(--acc-solid));

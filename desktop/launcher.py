@@ -182,6 +182,8 @@ def _serve(home: Path, session: str, install_browser: bool) -> int:
     os.environ.pop("DY_CONFIG_PATH", None)
     os.environ["PLAYWRIGHT_BROWSERS_PATH"] = str(home / "browsers")
     docs = resources() / "desktop-guide"
+    if not docs.exists() and (ROOT / "guide").exists():
+        docs = ROOT / "guide"
     if docs.is_dir():
         os.environ["CREATORHUB_DESKTOP"] = "1"
     else:
@@ -194,7 +196,9 @@ def _serve(home: Path, session: str, install_browser: bool) -> int:
     import uvicorn
 
     docs = resources() / "desktop-guide"
-    if docs.exists():
+    if not docs.exists() and (ROOT / "guide").exists():
+        docs = ROOT / "guide"
+    if docs.exists() and not any(getattr(r, "path", None) == "/guide" for r in app.routes):
         app.mount("/guide", StaticFiles(directory=str(docs), html=True), name="desktop-guide")
 
     @app.get("/_desktop/ready", include_in_schema=False)
@@ -468,8 +472,11 @@ class Launcher:
             webbrowser.open(self.url)
 
     def open_guide(self):
-        if self.url and (resources() / "desktop-guide").exists():
+        local_guide = resources() / "desktop-guide" if (resources() / "desktop-guide").exists() else ROOT / "guide"
+        if self.url and local_guide.exists():
             webbrowser.open(self.url + "/guide/")
+        elif local_guide.exists():
+            webbrowser.open((local_guide / "index.html").as_uri())
         else:
             webbrowser.open("https://3441293738.github.io/creatorhub/guide/")
 

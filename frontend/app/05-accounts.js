@@ -558,6 +558,7 @@ async function refreshAccounts() {
   await waitForAccountPaint(isCurrent);
   if (!isCurrent()) return;
   ALL_ACCOUNTS = Array.isArray(allAccs) ? allAccs : [];
+  if (typeof syncHeaderTabsVisibility === "function") syncHeaderTabsVisibility();
   ACCOUNTS = ALL_ACCOUNTS.filter(a => a.platform === PLATFORM);
   const accs = GLOBAL_MODE ? ALL_ACCOUNTS : ACCOUNTS;
   const accountWork = new Map((workbench || []).map(value => [Number(value.account_id), value]));

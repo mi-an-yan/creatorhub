@@ -15,7 +15,8 @@ router = APIRouter()
 @router.get("/", response_class=HTMLResponse)
 async def index():
     html = (app_runtime.WEB_DIR / "index.html").read_text(encoding="utf-8")
-    if os.environ.get("CREATORHUB_DESKTOP") == "1":
+    guide_dir = getattr(app_runtime, "GUIDE_DIR", None)
+    if os.environ.get("CREATORHUB_DESKTOP") == "1" or (guide_dir and guide_dir.is_dir()):
         html = html.replace('data-guide-base="https://3441293738.github.io/creatorhub/guide/"',
                             'data-guide-base="/guide/"')
     # Version all local UI assets, including pre-paint appearance boot and CSS.
