@@ -1803,7 +1803,7 @@ class MatrixBatchPublishIn(BaseModel):
     account_ids: list[int]
     media_type: str = "video"               # video | images
     media_paths: list[str] = PydanticField(default_factory=list)
-    cover_path: str = ""                    # 竖版封面(9:16, 跨平台统一用)
+    cover_path: str = ""                    # 竖版封面(3:4, 跨平台统一用)
     cover_path_landscape: str = ""          # 横版封面(16:9, B站/YouTube 用)
     title: str = ""
     desc: str = ""

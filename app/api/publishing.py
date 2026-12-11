@@ -54,7 +54,7 @@ class PublishIn(BaseModel):
     topics: str = ""
     location: str = ""                    # 视频号:位置 POI(可选)
     media_paths: list[str] = []
-    cover_path: str = ""                  # 竖版封面(9:16)
+    cover_path: str = ""                  # 竖版封面(3:4)
     cover_path_landscape: str = ""        # 横版封面(16:9)
     visibility: str = "public"            # 抖音:public | friends | private
     allow_save: bool = True               # 抖音:是否允许他人保存

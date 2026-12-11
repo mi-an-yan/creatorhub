@@ -14,7 +14,7 @@ export function MatrixBatchPublisher({ ctx }) {
   const [selectedAccIds, setSelectedAccIds] = useState(() => new Set(window.__chPublishPresetAccounts || []));
   const [mediaType, setMediaType] = useState("video");
   const [uploadedFiles, setUploadedFiles] = useState([]); // [{ path, name }]
-  const [coverPortrait, setCoverPortrait] = useState(null);   // { path, name } 竖版封面 9:16
+  const [coverPortrait, setCoverPortrait] = useState(null);   // { path, name } 竖版封面 3:4
   const [coverLandscape, setCoverLandscape] = useState(null); // { path, name } 横版封面 16:9
   const [uploading, setUploading] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -333,10 +333,10 @@ export function MatrixBatchPublisher({ ctx }) {
               <label>封面图片（可选；不填则平台自动截取视频首帧）</label>
             </div>
             <div className="mx-cover-row">
-              {/* 竖版封面 9:16 */}
+              {/* 竖版封面 3:4 */}
               <div className="mx-cover-slot">
                 <div className="mx-cover-slot-label">
-                  <span className="mx-cover-chip portrait">竖版 9:16</span>
+                  <span className="mx-cover-chip portrait">竖版 3:4</span>
                   <span className="mut mx-cover-chip-tip">抖音 / TikTok / 视频号 / 小红书</span>
                 </div>
                 {coverPortrait ? (
