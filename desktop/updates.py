@@ -18,7 +18,7 @@ from desktop.update_manifest import (MAX_MANIFEST_SIZE, manifest_name, delta_nam
 from desktop.update_policy import UpdatePolicy
 from desktop.platform_support import platform_tag
 
-REPOSITORY = "3441293738/creatorhub"
+REPOSITORY = "mi-an-yan/creatorhub"
 RELEASES_URL = f"https://github.com/{REPOSITORY}/releases"
 API_URL = f"https://api.github.com/repos/{REPOSITORY}/releases/latest"
 MAX_INSTALLER_SIZE = 2 * 1024 ** 3

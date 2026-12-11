@@ -11,7 +11,7 @@
 <a class="skip" href="#main">跳到正文</a>
 <header class="topbar">
   <a class="brand" href="#welcome">CreatorHub <span>使用指南</span></a>
-  <nav aria-label="站点导航"><a href="../">在线体验</a><a href="https://github.com/3441293738/creatorhub">GitHub 项目</a></nav>
+  <nav aria-label="站点导航"><a href="../">在线体验</a><a href="https://github.com/mi-an-yan/creatorhub">GitHub 项目</a></nav>
 </header>
 <div class="layout">
   <aside>
@@ -76,14 +76,14 @@
 
     <section id="install">
       <div class="eyebrow">01 / SETUP</div><h2>安装与启动</h2>
-      <div class="note"><strong>Windows 10/11 x64 用户推荐安装版：</strong>到 <a href="https://github.com/3441293738/creatorhub/releases/latest">最新正式版下载页</a>，在 Assets 下载 <code>CreatorHub-Setup-版本-windows-x64.exe</code>，双击运行安装向导（支持自定义选择安装目录，如 D 盘等非系统盘；账号与配置数据独立保存），完成后使用快捷方式启动。无需手动安装 Python 或构建源码；缺少 WebView2 时安装器自动联网安装。新版会直接准备工作台，优先复用系统 Chrome，仅在需要时补齐浏览器组件；旧版请点击“启动本地服务”。组件下载时请保持联网，启动中心可查看进度和取消；<code>Source code (zip)</code> 是源码，不是安装程序。后续更新见<a href="#backup">更新与备份</a>。</div>
+      <div class="note"><strong>Windows 10/11 x64 用户推荐安装版：</strong>到 <a href="https://github.com/mi-an-yan/creatorhub/releases/latest">最新正式版下载页</a>，在 Assets 下载 <code>CreatorHub-Setup-版本-windows-x64.exe</code>，双击运行安装向导（支持自定义选择安装目录，如 D 盘等非系统盘；账号与配置数据独立保存），完成后使用快捷方式启动。无需手动安装 Python 或构建源码；缺少 WebView2 时安装器自动联网安装。新版会直接准备工作台，优先复用系统 Chrome，仅在需要时补齐浏览器组件；旧版请点击“启动本地服务”。组件下载时请保持联网，启动中心可查看进度和取消；<code>Source code (zip)</code> 是源码，不是安装程序。后续更新见<a href="#backup">更新与备份</a>。</div>
       <details><summary>源码安装：开发者 / macOS / Linux（Windows 安装版用户跳过）</summary>
       <h3>准备什么？</h3>
       <ul><li>一台带桌面环境的 Windows、macOS 或 Linux 电脑，以及能正常访问对应平台的网络。</li><li>Python 3.10 或以上。Windows 安装 Python 时勾选 <code>Add Python to PATH</code>，安装后重新打开终端。</li><li>小红书用户建议准备本机稳定版 Google Chrome。首次安装会下载 Python 依赖和浏览器，请预留时间和磁盘空间。</li></ul>
       <p>数据库使用本地 SQLite，无需另外安装数据库服务。源码使用小红书 API 读取（当前默认模式）、API 发布兼容模式或前端开发构建时，需准备 Node.js 18+ 并安装项目的 Node.js 依赖；浏览器页面模式不需要先构建前端。媒体处理可选装系统 ffmpeg，未安装时使用 Python 依赖附带的版本。</p>
       <h3>第一步：下载项目</h3>
-      <ol><li>打开 <a href="https://github.com/3441293738/creatorhub">GitHub 项目主页</a>。</li><li>点击 <strong>Code → Download ZIP</strong>，把压缩包完整解压到一个固定文件夹。不要在压缩包里直接启动。</li><li>打开解压后的文件夹，确认能看到 <code>start.cmd</code>、<code>start.sh</code> 和 <code>creatorhub.py</code>。</li></ol>
-      <details><summary>已经会用 Git？使用克隆方式</summary><pre><code>git clone https://github.com/3441293738/creatorhub.git
+      <ol><li>打开 <a href="https://github.com/mi-an-yan/creatorhub">GitHub 项目主页</a>。</li><li>点击 <strong>Code → Download ZIP</strong>，把压缩包完整解压到一个固定文件夹。不要在压缩包里直接启动。</li><li>打开解压后的文件夹，确认能看到 <code>start.cmd</code>、<code>start.sh</code> 和 <code>creatorhub.py</code>。</li></ol>
+      <details><summary>已经会用 Git？使用克隆方式</summary><pre><code>git clone https://github.com/mi-an-yan/creatorhub.git
 cd creatorhub</code></pre><p>克隆方式便于以后更新；ZIP 方式不要求安装 Git。</p></details>
       <h3>第二步：运行启动脚本</h3>
       <h4>Windows</h4>
@@ -291,7 +291,7 @@ python -m uvicorn app.main:app --host 127.0.0.1 --port 8000</code></pre><p>激�
       <p>重启服务不会自动消除所有冷却状态。保留默认保护设置，优先减少任务规模和频率，而不是把限制全部调为零。</p>
       <h3>默认调度与恢复规则</h3>
       <ul><li>队列统一展示采集、发布、自动评论、账号动作和下载任务，可按平台、类型、状态与关键词筛选。</li><li>默认 <code>risk_control.mode: conservative</code>：同账号的评论、私信、关注和发布共享写间隔与额度；立即执行同样遵守检查。</li><li>默认开启活跃时段夜间静默（<code>quiet_hours_enabled: true</code>、<code>quiet_hours_include_reads: true</code>），夜间自动暂停写操作与后台定时监控、评论采集及账号探活（手动即时查看不受影响），并按账号与日期生成每日独立苏醒/入睡随机偏移（<code>quiet_hours_wake_jitter_minutes</code>），避免矩阵整点齐发。</li><li>同一网络出口的账号串行访问；未配置代理的本机直连账号统一归入 <code>direct</code> 出口组，同平台多号共用同一代理或直连出口时自动串行限流并展示防关联提醒，不强制阻断任务。保守模式的写间隔、小时/每日额度与同出口并发有保护线，配置 <code>0</code> 表示沿用保护线，不代表无限制。</li><li>轻读取和重读取分别计时；命中 <code>403/429/461/471</code>、验证码或明确风险提示后按阶梯冷却。冷却结束先做轻量探测，连续成功后逐级恢复。</li><li>受时段、限额、代理故障或冷却影响的任务保留为等待状态，服务重启后继续恢复；登录失效先重新登录，缺少成功证据的写操作先人工核对。</li></ul>
-      <p>风控中心展示触发原因、冷却截止、恢复进度、任务级受阻原因、出口和事件时间线。规则页可调整读取间隔、恢复探测、额度、出口组熔断与活跃时段，保存到本地数据库后立即生效；规则修改、人工解除和人工探测都会留下审计记录。完整参数见 <a href="https://github.com/3441293738/creatorhub/blob/main/config.example.yaml">config.example.yaml</a> 的 <code>risk_control</code> 段。</p>
+      <p>风控中心展示触发原因、冷却截止、恢复进度、任务级受阻原因、出口和事件时间线。规则页可调整读取间隔、恢复探测、额度、出口组熔断与活跃时段，保存到本地数据库后立即生效；规则修改、人工解除和人工探测都会留下审计记录。完整参数见 <a href="https://github.com/mi-an-yan/creatorhub/blob/main/config.example.yaml">config.example.yaml</a> 的 <code>risk_control</code> 段。</p>
     </section>
 
     <section id="settings">
@@ -349,7 +349,7 @@ proxies: []</code></pre>
 ├─ media/          # 下载内容（含视频旁路 .cover.jpg 封面）
 ├─ thumbs/         # 全平台封面与头像本地持久化缓存
 └─ profiles/       # 账号浏览器配置与登录态</code></pre>
-      <p>完整配置字段见 <a href="https://github.com/3441293738/creatorhub/blob/main/config.example.yaml">config.example.yaml</a>。需要手动改配置时先停止服务并备份 <code>config.yaml</code>，注意 YAML 缩进，用空格而不是 Tab，保存后重启验证。</p>
+      <p>完整配置字段见 <a href="https://github.com/mi-an-yan/creatorhub/blob/main/config.example.yaml">config.example.yaml</a>。需要手动改配置时先停止服务并备份 <code>config.yaml</code>，注意 YAML 缩进，用空格而不是 Tab，保存后重启验证。</p>
     </section>
 
     <section id="ai-agent">
@@ -433,7 +433,7 @@ proxies: []</code></pre>
 
     <section id="help">
       <h2>仍有问题？让反馈更容易复现</h2>
-      <p>到 <a href="https://github.com/3441293738/creatorhub/issues">GitHub Issues</a> 提交问题，或者查看<a href="https://github.com/3441293738/creatorhub#赞赏与交流">README 中的群二维码和作者微信</a>。提交前搜索是否已有相同问题。</p>
+      <p>到 <a href="https://github.com/mi-an-yan/creatorhub/issues">GitHub Issues</a> 提交问题，或者查看<a href="https://github.com/mi-an-yan/creatorhub#赞赏与交流">README 中的群二维码和作者微信</a>。提交前搜索是否已有相同问题。</p>
       <pre><code>操作系统及版本：
 Python 版本：
 CreatorHub 版本 / 提交号 / ZIP 下载日期：

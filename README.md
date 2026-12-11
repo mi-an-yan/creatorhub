@@ -2,7 +2,7 @@
 
 本地运行的多平台内容管理工作台，支持 **抖音 / 小红书 / 海外小红书 / 快手 / 视频号 / TikTok / 哔哩哔哩 / Instagram / Twitter**。
 
-[在线预览](https://3441293738.github.io/creatorhub/) · [平台能力](#平台能力) · [使用指南](https://3441293738.github.io/creatorhub/guide/) · [下载安装](https://github.com/3441293738/creatorhub/releases/latest) · [问题反馈](https://github.com/3441293738/creatorhub/issues) · [赞赏与交流](#赞赏与交流)
+[在线预览](https://3441293738.github.io/creatorhub/) · [平台能力](#平台能力) · [使用指南](https://3441293738.github.io/creatorhub/guide/) · [下载安装](https://github.com/mi-an-yan/creatorhub/releases/latest) · [问题反馈](https://github.com/mi-an-yan/creatorhub/issues) · [赞赏与交流](#赞赏与交流)
 
 <p align="center">
   <a href="https://3441293738.github.io/creatorhub/">
@@ -46,7 +46,7 @@
 
 ### Windows 安装版（推荐）
 
-1. 在 [Releases](https://github.com/3441293738/creatorhub/releases/latest) 的 Assets 中下载 `CreatorHub-Setup-版本-windows-x64.exe`。
+1. 在 [Releases](https://github.com/mi-an-yan/creatorhub/releases/latest) 的 Assets 中下载 `CreatorHub-Setup-版本-windows-x64.exe`。
 2. 双击运行安装向导，可保持默认位置或自由选择其他磁盘目录（如 `D:\CreatorHub`）安装，完成后通过快捷方式启动。
 3. 新版启动后自动准备工作台，打开面板并登录账号即可使用。
 
@@ -57,7 +57,7 @@
 准备 Python 3.10+ 和桌面环境，其他依赖与平台要求见[安装指南](https://3441293738.github.io/creatorhub/guide/#install)。
 
 ```bash
-git clone https://github.com/3441293738/creatorhub.git
+git clone https://github.com/mi-an-yan/creatorhub.git
 cd creatorhub
 ```
 
@@ -91,8 +91,8 @@ chmod +x start.sh
 ## Star History
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/3441293738/creatorhub/star-history/assets/star-history-dark.svg">
-  <img alt="CreatorHub Star History Chart" src="https://raw.githubusercontent.com/3441293738/creatorhub/star-history/assets/star-history.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mi-an-yan/creatorhub/star-history/assets/star-history-dark.svg">
+  <img alt="CreatorHub Star History Chart" src="https://raw.githubusercontent.com/mi-an-yan/creatorhub/star-history/assets/star-history.svg">
 </picture>
 
 ## 赞助商
