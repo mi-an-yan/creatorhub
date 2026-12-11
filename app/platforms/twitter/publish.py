@@ -296,6 +296,8 @@ async def publish_twitter(
     allow_comment: bool = True,
     tw_options: Optional[Mapping[str, Any]] = None,
     headed: bool = True,
+    cover_path: str = "",
+    cover_path_landscape: str = "",
     timeout_seconds: int = 180,
     on_submit: Optional[Callable[[], Any]] = None,
     on_stage: Optional[Callable[[str], Any]] = None,

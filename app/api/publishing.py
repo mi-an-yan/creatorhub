@@ -54,6 +54,8 @@ class PublishIn(BaseModel):
     topics: str = ""
     location: str = ""                    # 视频号:位置 POI(可选)
     media_paths: list[str] = []
+    cover_path: str = ""                  # 竖版封面(9:16)
+    cover_path_landscape: str = ""        # 横版封面(16:9)
     visibility: str = "public"            # 抖音:public | friends | private
     allow_save: bool = True               # 抖音:是否允许他人保存
     allow_comment: bool = True             # TikTok / B站:允许评论
@@ -230,6 +232,9 @@ async def add_publish(body: PublishIn, request: Request = None):
                 platform=acc.platform, account_id=body.account_id, media_type=body.media_type,
                 title=norm_title, desc=body.desc, topics=body.topics,
                 location=(body.location or "").strip()[:60],
+                media_json=json.dumps(paths),
+                cover_path=(body.cover_path or "").strip()[:500],
+                cover_path_landscape=(body.cover_path_landscape or "").strip()[:500],
                 visibility=vis, allow_save=bool(body.allow_save),
                 allow_comment=bool(body.allow_comment),
                 allow_duet=bool(body.allow_duet),
@@ -237,7 +242,6 @@ async def add_publish(body: PublishIn, request: Request = None):
                 bili_options_json=json.dumps(body.bili_options or {}, ensure_ascii=False),
                 ig_options_json=json.dumps(body.ig_options or {}, ensure_ascii=False),
                 tw_options_json=json.dumps(body.tw_options or {}, ensure_ascii=False),
-                media_json=json.dumps(paths),
                 scheduled_at=metadata_service._parse_when(body.scheduled_at, acc.timezone_id),
             )
             s.add(t); s.flush()

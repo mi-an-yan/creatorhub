@@ -1803,6 +1803,8 @@ class MatrixBatchPublishIn(BaseModel):
     account_ids: list[int]
     media_type: str = "video"               # video | images
     media_paths: list[str] = PydanticField(default_factory=list)
+    cover_path: str = ""                    # 竖版封面(9:16, 跨平台统一用)
+    cover_path_landscape: str = ""          # 横版封面(16:9, B站/YouTube 用)
     title: str = ""
     desc: str = ""
     topics: str = ""
@@ -1913,8 +1915,10 @@ async def create_matrix_batch_publish(body: MatrixBatchPublishIn):
                 desc=eff_desc,
                 topics=eff_topics,
                 location=(body.location or "").strip()[:60],
-                visibility=eff_vis,
                 media_json=json.dumps(paths),
+                cover_path=(body.cover_path or "").strip()[:500],
+                cover_path_landscape=(body.cover_path_landscape or "").strip()[:500],
+                visibility=eff_vis,
                 bili_options_json=json.dumps((ov.bili_options if ov else {}) or {}, ensure_ascii=False),
                 ig_options_json=json.dumps((ov.ig_options if ov else {}) or {}, ensure_ascii=False),
                 tw_options_json=json.dumps((ov.tw_options if ov else {}) or {}, ensure_ascii=False),

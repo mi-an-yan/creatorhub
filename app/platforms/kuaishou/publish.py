@@ -314,6 +314,8 @@ async def publish_kuaishou(mgr: BrowserManager, identity: Identity,
                            desc: str, media_paths: List[str], topics: str = "",
                            headed: bool = True, timeout_seconds: int = 180,
                            visibility: str = "public", allow_save: bool = True,
+                           cover_path: str = "",
+                           cover_path_landscape: str = "",
                            on_submit: Callable[[], object | Awaitable[object]] | None = None,
                            on_stage: Callable[[str], object | Awaitable[object]] | None = None,
                            ) -> Tuple[bool, str, str]:

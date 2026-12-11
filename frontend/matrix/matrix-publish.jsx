@@ -14,6 +14,8 @@ export function MatrixBatchPublisher({ ctx }) {
   const [selectedAccIds, setSelectedAccIds] = useState(() => new Set(window.__chPublishPresetAccounts || []));
   const [mediaType, setMediaType] = useState("video");
   const [uploadedFiles, setUploadedFiles] = useState([]); // [{ path, name }]
+  const [coverPortrait, setCoverPortrait] = useState(null);   // { path, name } 竖版封面 9:16
+  const [coverLandscape, setCoverLandscape] = useState(null); // { path, name } 横版封面 16:9
   const [uploading, setUploading] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
@@ -120,6 +122,31 @@ export function MatrixBatchPublisher({ ctx }) {
     }
   };
 
+  const uploadCover = async (file, onSuccess, label) => {
+    if (!file) return;
+    try {
+      const fd = new FormData();
+      fd.append("files", file);
+      const res = await matrixApi("/api/publish/upload", { method: "POST", body: fd });
+      const saved = Array.isArray(res.files) ? res.files[0] : null;
+      if (saved) {
+        onSuccess(saved);
+        matrixToast(`${label}封面已上传：${saved.name}`, "ok");
+      }
+    } catch (err) {
+      matrixToast(`${label}封面上传失败：` + err.message, "err");
+    }
+  };
+
+  const handlePortraitCover = e => {
+    uploadCover(e.target.files?.[0], setCoverPortrait, "竖版");
+    e.target.value = "";
+  };
+  const handleLandscapeCover = e => {
+    uploadCover(e.target.files?.[0], setCoverLandscape, "横版");
+    e.target.value = "";
+  };
+
   const selectedAccounts = useMemo(
     () => accounts.filter(a => selectedAccIds.has(a.id)),
     [accounts, selectedAccIds]
@@ -158,6 +185,8 @@ export function MatrixBatchPublisher({ ctx }) {
           account_ids: selectedAccounts.map(a => a.id),
           media_type: mediaType,
           media_paths: uploadedFiles.map(f => f.path),
+          cover_path: coverPortrait?.path || "",
+          cover_path_landscape: coverLandscape?.path || "",
           title,
           desc,
           topics,
@@ -177,6 +206,8 @@ export function MatrixBatchPublisher({ ctx }) {
       setDesc("");
       setTopics("");
       setUploadedFiles([]);
+      setCoverPortrait(null);
+      setCoverLandscape(null);
       setSourceMeta({ source_platform: "", source_content_id: null });
       if (typeof window.refreshPublish === "function") window.refreshPublish();
       window.CreatorHubWorkbench?.showSection?.("publish", "records");
@@ -296,6 +327,55 @@ export function MatrixBatchPublisher({ ctx }) {
               ))}
             </div>
           )}
+
+          <div className="form-field">
+            <div className="mx-label-row">
+              <label>封面图片（可选；不填则平台自动截取视频首帧）</label>
+            </div>
+            <div className="mx-cover-row">
+              {/* 竖版封面 9:16 */}
+              <div className="mx-cover-slot">
+                <div className="mx-cover-slot-label">
+                  <span className="mx-cover-chip portrait">竖版 9:16</span>
+                  <span className="mut mx-cover-chip-tip">抖音 / TikTok / 视频号 / 小红书</span>
+                </div>
+                {coverPortrait ? (
+                  <div className="mx-cover-preview">
+                    <Icon name="image" />
+                    <span>{coverPortrait.name}</span>
+                    <button type="button" className="ghost sm" onClick={() => setCoverPortrait(null)}>清除</button>
+                  </div>
+                ) : (
+                  <label className="mx-file-drop">
+                    <input type="file" accept="image/*" onChange={handlePortraitCover} />
+                    <Icon name="image" />
+                    <span>选择竖版封面</span>
+                  </label>
+                )}
+              </div>
+
+              {/* 横版封面 16:9 */}
+              <div className="mx-cover-slot">
+                <div className="mx-cover-slot-label">
+                  <span className="mx-cover-chip landscape">横版 16:9</span>
+                  <span className="mut mx-cover-chip-tip">B站 / YouTube</span>
+                </div>
+                {coverLandscape ? (
+                  <div className="mx-cover-preview">
+                    <Icon name="image" />
+                    <span>{coverLandscape.name}</span>
+                    <button type="button" className="ghost sm" onClick={() => setCoverLandscape(null)}>清除</button>
+                  </div>
+                ) : (
+                  <label className="mx-file-drop">
+                    <input type="file" accept="image/*" onChange={handleLandscapeCover} />
+                    <Icon name="image" />
+                    <span>选择横版封面</span>
+                  </label>
+                )}
+              </div>
+            </div>
+          </div>
 
           <div>
             <label className="field">通用主标题（各平台超出上限将自动安全截断，也可在右侧单独定制）</label>

@@ -254,6 +254,8 @@ class PublishJobMixin:
             location = getattr(t, "location", "") or ""
             platform = t.platform
             files = _loads_list(t.media_json)
+            cover_path = (getattr(t, "cover_path", "") or "").strip()
+            cover_path_landscape = (getattr(t, "cover_path_landscape", "") or "").strip()
             t.status = "publishing"; t.error = ""
             self._clear_row_block(t)
             s.add(t); s.commit()
@@ -275,7 +277,9 @@ class PublishJobMixin:
                 task_id, "kuaishou", publish_kuaishou,
                 self.browser, identity, state, media_type, title, desc, files,
                 topics=topics, headed=True, visibility=visibility,
-                allow_save=allow_save)
+                allow_save=allow_save,
+                cover_path=cover_path or cover_path_landscape,
+                cover_path_landscape=cover_path_landscape)
 
         if platform == "shipinhao":
             # 视频号发布:登录态在该账号持久 profile 里,走浏览器自动化(wujie shadowRoot)
@@ -287,7 +291,9 @@ class PublishJobMixin:
             return await self._run_browser_publish(
                 task_id, "shipinhao", publish_channels,
                 self.browser, identity, state, media_type, title, desc, files,
-                topics=topics, headed=True, location=location)
+                topics=topics, headed=True, location=location,
+                cover_path=cover_path or cover_path_landscape,
+                cover_path_landscape=cover_path_landscape)
 
         if platform == "douyin":
             # 抖音发布:同快手走浏览器自动化,登录态在该账号持久 profile 里
@@ -300,7 +306,9 @@ class PublishJobMixin:
                 task_id, "douyin", publish_douyin,
                 self.browser, identity, state, media_type, title, desc, files,
                 topics=topics, visibility=visibility,
-                allow_save=allow_save, headed=True)
+                allow_save=allow_save, headed=True,
+                cover_path=cover_path or cover_path_landscape,
+                cover_path_landscape=cover_path_landscape)
 
         if platform == "tiktok":
             if not state:
@@ -312,19 +320,25 @@ class PublishJobMixin:
                 self.browser, identity, state, media_type, title, desc, files,
                 topics=topics, visibility=visibility,
                 allow_comment=allow_comment, allow_duet=allow_duet,
-                allow_stitch=allow_stitch, headed=True)
+                allow_stitch=allow_stitch, headed=True,
+                cover_path=cover_path or cover_path_landscape,
+                cover_path_landscape=cover_path_landscape)
 
         if platform == "bilibili":
             if not state:
                 return await self._finish_publish(
                     task_id, False, "", "该账号未完成哔哩哔哩登录，请先在账号页扫码登录",
                     platform="bilibili")
+            # B站优先用横版封面(16:9),没有则退到竖版
+            bili_cover = cover_path_landscape or cover_path
             return await self._run_browser_publish(
                 task_id, "bilibili", publish_bilibili,
                 self.browser, identity, state, media_type, title, desc, files,
                 topics=topics, visibility=visibility,
                 allow_comment=allow_comment, bili_options=bili_options,
-                headed=True)
+                headed=True,
+                cover_path=bili_cover,
+                cover_path_landscape=cover_path_landscape)
 
         if platform == "rednote":
             if not state:
@@ -338,6 +352,8 @@ class PublishJobMixin:
                 topics=topics, headed=(rn_mode != "api"), mode=rn_mode,
                 visibility=visibility,
                 preserve_error=True, channel=rn_mode,
+                cover_path=cover_path or cover_path_landscape,
+                cover_path_landscape=cover_path_landscape,
                 cancel_message="write_uncertain:海外小红书发布已中断，结果需到平台核对")
 
         if platform == "instagram":
@@ -356,7 +372,9 @@ class PublishJobMixin:
                 self.browser, identity, state, media_type, title, desc, files,
                 topics=topics, visibility=visibility,
                 allow_comment=allow_comment, ig_options=ig_options,
-                mode=ig_write_mode, headed=True, channel=ig_channel)
+                mode=ig_write_mode, headed=True, channel=ig_channel,
+                cover_path=cover_path or cover_path_landscape,
+                cover_path_landscape=cover_path_landscape)
 
         if platform == "twitter":
             if not state:
@@ -368,7 +386,9 @@ class PublishJobMixin:
                 self.browser, identity, state, media_type, title, desc, files,
                 topics=topics, visibility=visibility,
                 allow_comment=allow_comment, tw_options=tw_options,
-                headed=True, channel="browser")
+                headed=True, channel="browser",
+                cover_path=cover_path or cover_path_landscape,
+                cover_path_landscape=cover_path_landscape)
 
         if not state:
             return await self._finish_publish(
@@ -382,6 +402,8 @@ class PublishJobMixin:
             self.browser, identity, state, media_type, title, desc, files,
             topics=topics, headed=True, mode=xhs_mode,
             visibility=visibility, preserve_error=True, channel=xhs_mode,
+            cover_path=cover_path or cover_path_landscape,
+            cover_path_landscape=cover_path_landscape,
             cancel_message="write_uncertain:发布已中断，结果需到平台核对")
 
     def get_publish_stage(self, task_id: int) -> str:

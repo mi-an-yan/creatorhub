@@ -142,6 +142,8 @@ async def publish_xhs(mgr: BrowserManager, identity: Identity, storage_state_jso
                       timeout_seconds: int = 180,
                       mode: str = "browser",
                       visibility: str = "public",
+                      cover_path: str = "",
+                      cover_path_landscape: str = "",
                       user_agent: str = "",
                       on_submit=None, preserve_error: bool = False,
                       on_stage=None

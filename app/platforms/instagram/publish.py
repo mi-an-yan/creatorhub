@@ -654,6 +654,8 @@ async def publish_instagram(
     ig_options: Optional[Mapping[str, Any]] = None,
     mode: str = "hybrid",
     headed: bool = True,
+    cover_path: str = "",
+    cover_path_landscape: str = "",
     timeout_seconds: int = 180,
     on_submit: Optional[Callable[[], Any]] = None,
     on_stage: Optional[Callable[[str], Any]] = None,

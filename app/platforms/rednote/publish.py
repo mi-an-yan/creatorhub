@@ -1015,6 +1015,8 @@ async def publish_rednote(
     mode: str = "browser",
     timeout_seconds: int = 180,
     visibility: str = "public",
+    cover_path: str = "",
+    cover_path_landscape: str = "",
     preserve_error: bool = False,
     on_submit=None,
     on_stage=None,

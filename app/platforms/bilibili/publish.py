@@ -920,6 +920,7 @@ async def publish_bilibili(
     visibility: str = "public",
     allow_comment: bool = True,
     cover_path: str = "",
+    cover_path_landscape: str = "",
     bili_options: Optional[Mapping[str, Any]] = None,
     headed: bool = True,
     timeout_seconds: int = 240,
